@@ -1,0 +1,2034 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Christmas Puzzles</title>
+<style>
+  :root {
+    --gold: #ffd36a;
+    --red: #e63946;
+    --green: #2e9e5b;
+    --text: #fff6e6;
+    --muted: #e2cfa8;
+    --card: rgba(22, 44, 30, .84);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1100px 650px at 50% -12%, #b3222f 0%, #6d1424 30%, #1c3a28 68%, #0c1c13 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: 150px;
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(255,255,255,.12), rgba(255,255,255,0));
+    z-index: 0;
+  }
+  #snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(8px, 2vw, 14px);
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 18px clamp(12px, 3vw, 22px) 10px;
+  }
+  .brand {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1rem, 3.6vw, 1.35rem);
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: .5px;
+    text-shadow: 0 2px 12px rgba(230, 57, 70, .7), 0 0 24px rgba(255, 200, 80, .35);
+    white-space: nowrap;
+  }
+  .top-right {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: clamp(8px, 2vw, 14px);
+  }
+  .dots { display: flex; gap: 7px; }
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.18);
+    transition: background .3s, box-shadow .3s;
+  }
+  .dot.active { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+  .dot.done { background: #3ddc84; box-shadow: 0 0 10px rgba(61,220,132,.7); }
+  .progress { color: var(--muted); font-size: .92rem; white-space: nowrap; }
+  .icon-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 211, 106, .35);
+    background: rgba(230, 57, 70, .25);
+    color: #fff;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background .2s, transform .12s;
+  }
+  .icon-btn:hover { background: rgba(230, 57, 70, .4); transform: translateY(-1px); }
+
+  /* ---------- Main card ---------- */
+  main {
+    position: relative;
+    z-index: 2;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 8px clamp(10px, 2.5vw, 20px) 60px;
+  }
+  .card {
+    position: relative;
+    overflow: hidden;
+    background: var(--card);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 211, 106, .3);
+    border-radius: 24px;
+    padding: clamp(18px, 4vw, 28px) clamp(12px, 4vw, 28px) clamp(14px, 3vw, 22px);
+    box-shadow: 0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .card > * { position: relative; z-index: 1; }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 6px;
+    background: repeating-linear-gradient(90deg, #e63946 0 28px, #ffd36a 28px 56px, #2e9e5b 56px 84px);
+    z-index: 1;
+  }
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(320px 180px at 0% 0%, rgba(230,57,70,.28), transparent 70%),
+      radial-gradient(320px 180px at 100% 0%, rgba(46,158,91,.26), transparent 70%);
+    z-index: 0;
+  }
+  .game-head h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    margin: 0 0 6px;
+    color: var(--gold);
+    text-shadow: 0 2px 10px rgba(230, 57, 70, .6);
+  }
+  .game-head p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: .98rem;
+    line-height: 1.5;
+    max-width: 62ch;
+  }
+  .message {
+    min-height: 26px;
+    margin-top: 14px;
+    text-align: center;
+    font-size: .98rem;
+    color: var(--muted);
+    transition: color .2s;
+  }
+  .message.good { color: #7ef0a6; }
+  .message.bad { color: #ffb3a7; }
+
+  /* ---------- Shared buttons ---------- */
+  .btn {
+    font: inherit;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 11px 22px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 211, 106, .35);
+    background: rgba(255,255,255,.08);
+    color: var(--text);
+    transition: transform .12s, background .2s, opacity .2s;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); background: rgba(255,255,255,.16); }
+  .btn:active:not(:disabled) { transform: translateY(0) scale(.98); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn.primary {
+    background: linear-gradient(180deg, #ff5a67, #c81e2f);
+    border-color: rgba(255, 211, 106, .5);
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(200,30,47,.5);
+  }
+  .btn.primary:hover:not(:disabled) { background: linear-gradient(180deg, #ff6b76, #d72a3b); }
+
+  /* ---------- Puzzle 1: wires ---------- */
+  .wire-board {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 12px 0 6px;
+  }
+  .wire-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .wire-path {
+    fill: none;
+    stroke-width: 7;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px rgba(255,255,255,.25));
+  }
+  .wire-drag {
+    opacity: .9;
+    filter: drop-shadow(0 0 8px rgba(255,255,255,.45));
+  }
+  .plug-col, .socket-col {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .plug-col { align-items: flex-start; padding-left: 6px; }
+  .socket-col { align-items: flex-end; padding-right: 6px; }
+
+  .node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .node-core {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    position: relative;
+    transition: transform .15s, box-shadow .2s, border-color .2s, background .3s;
+  }
+  .node-label {
+    min-height: 1.15em;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .plug { touch-action: none; cursor: grab; }
+  .plug .node-core {
+    background:
+      radial-gradient(circle at 35% 30%, rgba(255,255,255,.45), transparent 45%),
+      var(--c);
+    box-shadow: 0 0 0 4px rgba(0,0,0,.28), 0 6px 16px rgba(0,0,0,.4), inset 0 -4px 8px rgba(0,0,0,.28);
+  }
+  .plug .node-core::after {
+    content: "";
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: rgba(0,0,0,.45);
+    box-shadow: inset 0 2px 3px rgba(0,0,0,.55);
+  }
+  .plug:hover:not(.matched) .node-core { transform: scale(1.06); }
+  .plug.selected .node-core {
+    animation: pulse 1.1s ease-in-out infinite;
+  }
+  .plug.matched { cursor: default; }
+  .plug.matched:hover .node-core { transform: none; }
+
+  .socket .node-core {
+    background: radial-gradient(circle at 35% 30%, #5a2a24, #2a1512 72%);
+    border: 3px dashed rgba(255, 211, 106, .5);
+    color: rgba(255, 240, 210, .85);
+    box-shadow: inset 0 4px 10px rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.35);
+  }
+  .socket-mark { font-family: Georgia, serif; font-size: 1.25rem; line-height: 1; pointer-events: none; }
+  .socket.over .node-core {
+    transform: scale(1.1);
+    border-color: #fff;
+    border-style: solid;
+  }
+  .socket.peek .node-core {
+    background:
+      radial-gradient(circle at 35% 30%, rgba(255,255,255,.5), transparent 45%),
+      var(--c);
+    border: 3px solid rgba(255,255,255,.85);
+    color: #0b1a0e;
+    box-shadow: 0 0 22px var(--c), inset 0 -4px 8px rgba(0,0,0,.25);
+  }
+  .socket.matched .node-core {
+    background:
+      radial-gradient(circle at 35% 30%, rgba(255,255,255,.5), transparent 45%),
+      var(--c);
+    border: 3px solid rgba(255, 211, 106, .9);
+    color: #0b1a0e;
+    box-shadow: 0 0 22px var(--c), inset 0 -4px 8px rgba(0,0,0,.25);
+  }
+  .shake { animation: shake .4s ease; }
+
+  /* ---------- Puzzle 2: pattern ---------- */
+  .simon-round {
+    text-align: center;
+    margin: 0 0 10px;
+    font-size: .9rem;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .simon-board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 164px));
+    gap: 18px;
+    justify-content: center;
+    width: 100%;
+    max-width: 346px;
+    margin: 0 auto;
+    padding: 8px 0 4px;
+  }
+  .pad {
+    position: relative;
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 26px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(circle at 32% 28%, rgba(255,255,255,.45), transparent 50%),
+      var(--c);
+    box-shadow: inset 0 -8px 0 rgba(0,0,0,.22), 0 10px 22px rgba(0,0,0,.35);
+    opacity: .55;
+    filter: saturate(.8);
+    transition: opacity .12s, transform .12s, box-shadow .15s, filter .12s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pad:hover { opacity: .8; }
+  .pad:active { transform: scale(.97); }
+  .pad-icon {
+    font-size: clamp(2rem, 6vw, 2.7rem);
+    line-height: 1;
+    transition: transform .12s;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,.35));
+  }
+  .pad-name {
+    position: absolute;
+    bottom: 9px;
+    left: 0; right: 0;
+    text-align: center;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: rgba(11,26,14,.75);
+    pointer-events: none;
+  }
+  .pad.lit {
+    opacity: 1;
+    transform: scale(1.04);
+    filter: saturate(1.15);
+    box-shadow: inset 0 -8px 0 rgba(0,0,0,.15), 0 0 0 4px rgba(255,255,255,.85), 0 0 40px var(--c);
+  }
+  .pad.lit .pad-icon { transform: scale(1.12); }
+  .simon-board.locked .pad { cursor: default; }
+  .simon-controls { display: flex; justify-content: center; margin-top: 18px; }
+
+  /* ---------- Navigation bar ---------- */
+  .navbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 211, 106, .18);
+  }
+  .navbar .btn { padding: 9px 18px; font-size: .92rem; }
+  .navbar .nav-next { margin-left: auto; }
+
+  /* ---------- Puzzle 3: switches ---------- */
+  .switch-board {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    justify-content: center;
+    gap: clamp(8px, 2.5vw, 14px);
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 10px 0 6px;
+  }
+  .switch-col { display: flex; flex-direction: column; align-items: center; gap: 13px; min-width: 0; }
+  .bulb {
+    position: relative;
+    width: clamp(22px, 8vw, 30px);
+    aspect-ratio: 30 / 38;
+    height: auto;
+    border-radius: 50% 50% 42% 42%;
+    background: radial-gradient(circle at 35% 30%, #5a4a32, #2e2418 75%);
+    border: 2px solid rgba(255, 211, 106, .25);
+    box-shadow: inset 0 3px 6px rgba(0,0,0,.5);
+    transition: background .2s, box-shadow .2s, border-color .2s;
+  }
+  .bulb::after {
+    content: "";
+    position: absolute;
+    left: 50%; bottom: -11px;
+    transform: translateX(-50%);
+    width: 14px; height: 9px;
+    border-radius: 0 0 4px 4px;
+    background: #7a5a2e;
+  }
+  .bulb.on {
+    background: radial-gradient(circle at 35% 30%, #fffbe0, #ffd36a 45%, #ff913d 100%);
+    border-color: #fff6c8;
+    box-shadow: 0 0 22px rgba(255, 211, 106, .9), 0 0 46px rgba(255, 145, 61, .55);
+  }
+  .switch {
+    position: relative;
+    width: 100%;
+    max-width: 52px;
+    aspect-ratio: 52 / 88;
+    height: auto;
+    border-radius: 14px;
+    border: 2px solid rgba(255, 211, 106, .3);
+    background: linear-gradient(180deg, #6b3327, #3a1a14);
+    cursor: pointer;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.4);
+    transition: transform .1s, border-color .2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .switch:hover { border-color: rgba(255, 211, 106, .7); }
+  .switch:active { transform: scale(.97); }
+  .switch-lever {
+    position: absolute;
+    left: 25%; top: 9%;
+    width: 50%; height: 45%;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #f4e6c8, #bfa77a);
+    box-shadow: 0 4px 8px rgba(0,0,0,.45);
+    transition: transform .15s, background .15s;
+  }
+  .switch[aria-checked="true"] .switch-lever {
+    background: linear-gradient(180deg, #ffd36a, #e08a1e);
+    transform: translateY(68%);
+  }
+  .switch.wrong { animation: shake .4s ease; border-color: #ff6b6b; }
+
+  /* ---------- Puzzle 4: timing grid ---------- */
+  .timing-board {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(5px, 1.6vw, 8px);
+    align-items: center;
+    padding: 8px 0 4px;
+    cursor: pointer;
+  }
+  .t-row {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: clamp(3px, 1.4vw, 8px);
+    width: 100%;
+    max-width: 440px;
+    padding: clamp(4px, 1.6vw, 8px) clamp(6px, 2vw, 12px);
+    border-radius: 16px;
+    border: 2px solid rgba(255, 211, 106, .12);
+    background: rgba(0,0,0,.18);
+    transition: border-color .2s, background .2s;
+  }
+  .t-row.active {
+    border-color: rgba(255, 211, 106, .65);
+    background: rgba(255, 211, 106, .08);
+    cursor: pointer;
+  }
+  .t-row.done { border-color: rgba(61, 220, 132, .5); }
+  .t-light {
+    width: 100%;
+    aspect-ratio: 1;
+    height: auto;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #4a3a2a, #241a12 75%);
+    border: 2px solid rgba(255, 211, 106, .15);
+    box-shadow: inset 0 3px 8px rgba(0,0,0,.55);
+    transition: background .06s, box-shadow .06s, border-color .06s;
+  }
+  .t-light.mid { border-style: dashed; border-color: rgba(255, 211, 106, .45); }
+  .t-row.active .t-light.mid { border-style: solid; }
+  .t-light.lit {
+    background: radial-gradient(circle at 35% 30%, #fffbe0, #ffd36a 45%, #ff913d 100%);
+    border-color: #fff6c8;
+    box-shadow: 0 0 18px rgba(255, 211, 106, .85), inset 0 -3px 6px rgba(0,0,0,.15);
+  }
+  .t-light.locked {
+    background: radial-gradient(circle at 35% 30%, #d8ffe6, #3ddc84 50%, #1f8f4d 100%);
+    border-color: #b9ffd0;
+    border-style: solid;
+    box-shadow: 0 0 20px rgba(61, 220, 132, .85), inset 0 -3px 6px rgba(0,0,0,.15);
+  }
+
+  /* ---------- Puzzle 5: steady bars ---------- */
+  .bars-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: center;
+    gap: clamp(8px, 3vw, 24px);
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 10px 0 6px;
+  }
+  .bar-col { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; }
+  .bar-track {
+    position: relative;
+    width: 100%;
+    max-width: 96px;
+    height: clamp(200px, 36vh, 330px);
+    border-radius: 14px;
+    border: 2px solid rgba(255, 211, 106, .25);
+    background: rgba(0,0,0,.25);
+    overflow: hidden;
+    box-shadow: inset 0 4px 10px rgba(0,0,0,.5);
+  }
+  .bar-zone {
+    position: absolute;
+    left: 0; right: 0;
+    background: repeating-linear-gradient(45deg, rgba(61,220,132,.35) 0 6px, rgba(61,220,132,.2) 6px 12px);
+    border-top: 2px solid rgba(61,220,132,.85);
+    border-bottom: 2px solid rgba(61,220,132,.85);
+    transition: background .2s;
+  }
+  .bar-fill {
+    position: absolute;
+    left: 8px; right: 8px; bottom: 6px;
+    height: 0;
+    border-radius: 8px 8px 4px 4px;
+    background: linear-gradient(180deg, #ff6b76, #c81e2f);
+    box-shadow: 0 0 14px rgba(230,57,70,.5);
+  }
+  .bar-col.hit .bar-zone { background: rgba(61,220,132,.5); }
+  .bar-btn { width: 100%; padding: 9px clamp(4px, 1.5vw, 8px); font-size: clamp(.75rem, 2.6vw, .9rem); }
+
+  /* ---------- Reveal overlay ---------- */
+  .reveal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(12, 20, 12, .82);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    animation: fadeIn .25s ease;
+  }
+  .reveal.hidden { display: none; }
+  .reveal-card {
+    width: min(740px, 100%);
+    background: linear-gradient(180deg, #5a1a24, #16301f);
+    border: 2px solid rgba(255, 211, 106, .4);
+    border-radius: 26px;
+    padding: 26px;
+    text-align: center;
+    box-shadow: 0 30px 80px rgba(0,0,0,.6);
+    animation: pop .45s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  .ribbon {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ff5a67, #c81e2f);
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    box-shadow: 0 6px 16px rgba(200,30,47,.45), 0 0 0 1px rgba(255,211,106,.5);
+  }
+  .reveal-card h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    margin: 14px 0 16px;
+    font-size: clamp(1.3rem, 3vw, 1.65rem);
+    color: var(--gold);
+  }
+  .photo-frame {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 4px solid #fff;
+    background: #1a2a1e;
+    box-shadow: 0 18px 40px rgba(0,0,0,.5);
+    transform: rotate(-1deg);
+  }
+  .photo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 56vh;
+    object-fit: cover;
+  }
+  .img-missing { padding: 64px 20px; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+  .reveal-card p { color: var(--muted); margin: 18px 0 20px; line-height: 1.5; }
+  .reveal-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+  /* ---------- Puzzle menu ---------- */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(12, 20, 12, .82);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    animation: fadeIn .25s ease;
+  }
+  .menu.hidden { display: none; }
+  .menu-card {
+    width: min(520px, 100%);
+    background: linear-gradient(180deg, #5a1a24, #16301f);
+    border: 2px solid rgba(255, 211, 106, .4);
+    border-radius: 26px;
+    padding: 24px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.6);
+    animation: pop .35s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  .menu-card h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    margin: 0 0 8px;
+    color: var(--gold);
+    font-size: 1.5rem;
+  }
+  .menu-card > p { color: var(--muted); margin: 0 0 16px; font-size: .92rem; line-height: 1.45; }
+  .menu-list { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 211, 106, .2);
+    background: rgba(255, 255, 255, .06);
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .12s;
+  }
+  .menu-item:hover { background: rgba(255, 255, 255, .14); transform: translateX(2px); }
+  .menu-item.current { border-color: rgba(255, 211, 106, .8); background: rgba(255, 211, 106, .1); }
+  .menu-num {
+    width: 30px; height: 30px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ff5a67, #c81e2f);
+    font-weight: 800;
+    font-size: .85rem;
+  }
+  .menu-name { font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+  .menu-tag {
+    margin-left: auto;
+    flex: none;
+    font-size: .74rem;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .menu-tag.solved { color: #7ef0a6; }
+  .menu-card > .btn { display: block; margin: 0 auto; }
+  .menu-sub {
+    margin: 0 0 8px;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .edition-row { display: flex; gap: 8px; }
+  .edition-row .menu-item { flex: 1; min-width: 0; }
+  .share-mini {
+    flex: none;
+    width: 44px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 211, 106, .3);
+    background: rgba(255, 255, 255, .08);
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .share-mini:hover { background: rgba(255, 255, 255, .18); }
+
+  /* ---------- Share dialog ---------- */
+  .share-card { text-align: center; }
+  .share-card > p { color: var(--muted); margin: 0 0 14px; font-size: .92rem; line-height: 1.45; }
+  .share-qr {
+    width: min(220px, 100%);
+    margin: 0 auto 14px;
+    padding: 10px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(0,0,0,.35);
+  }
+  .share-qr svg { display: block; width: 100%; height: auto; }
+  .share-link { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .share-link input {
+    flex: 1 1 160px;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 211, 106, .3);
+    background: rgba(0, 0, 0, .3);
+    color: var(--text);
+    font: inherit;
+    font-size: .85rem;
+  }
+  .share-msg { min-height: 22px; margin: 0 0 10px; font-size: .88rem; color: #7ef0a6; }
+
+  /* ---------- Animations ---------- */
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(255,255,255,.25), 0 0 0 7px var(--c), 0 0 20px var(--c); transform: scale(1.05); }
+    50%      { box-shadow: 0 0 0 4px rgba(255,255,255,.4), 0 0 0 9px var(--c), 0 0 34px var(--c); transform: scale(1.08); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+  @keyframes fadeIn { from { opacity: 0; } }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(.9) translateY(12px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .plug.selected .node-core { animation: none; box-shadow: 0 0 0 4px rgba(255,255,255,.35), 0 0 0 8px var(--c), 0 0 26px var(--c); }
+    .reveal, .reveal-card { animation: none; }
+  }
+
+  @media (max-width: 640px) {
+    .topbar { padding: 12px 12px 6px; }
+    .progress { font-size: .8rem; }
+    main { padding: 4px 10px 36px; }
+    .card { border-radius: 20px; }
+    .node-core { width: 42px; height: 42px; }
+    .plug-col, .socket-col { gap: 9px; }
+    .node-label { font-size: .62rem; }
+    .simon-board { gap: 12px; }
+    .reveal-card { padding: 18px; }
+    .navbar .btn { padding: 8px 14px; font-size: .85rem; }
+    .menu-card { padding: 18px; }
+    .menu-item { gap: 9px; padding: 10px 11px; }
+  }
+  @media (max-width: 380px) {
+    .dots { display: none; }
+    .navbar .btn { padding: 7px 11px; font-size: .8rem; }
+    .game-head p { font-size: .9rem; }
+    .bar-col { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="brand" id="brand">🎄 Christmas Puzzles</div>
+  <div class="top-right">
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="progress" id="progress">Puzzle 1 of 2</div>
+    <button type="button" class="icon-btn" id="soundBtn" aria-label="Turn sound off" aria-pressed="true">🔊</button>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-live="polite">
+    <div class="game-head">
+      <h1 id="gameTitle">Wire the Lights</h1>
+      <p id="gameHint"></p>
+    </div>
+    <div id="stage"></div>
+    <div id="message" class="message" role="status"></div>
+    <div class="navbar">
+      <button type="button" class="btn" id="backBtn">← Back</button>
+      <button type="button" class="btn" id="menuBtn">☰ Puzzles</button>
+      <button type="button" class="btn" id="shareBtn">🔗 Share</button>
+      <button type="button" class="btn nav-next" id="skipBtn">Skip →</button>
+    </div>
+  </section>
+</main>
+
+<div class="reveal hidden" id="reveal" role="dialog" aria-modal="true" aria-labelledby="revealTitle">
+  <div class="reveal-card">
+    <span class="ribbon">Puzzle solved!</span>
+    <h2 id="revealTitle"></h2>
+    <div class="photo-frame">
+      <img id="revealImg" alt="">
+      <div class="img-missing" id="imgMissing" hidden></div>
+    </div>
+    <p id="revealText"></p>
+    <div class="reveal-actions">
+      <button type="button" class="btn primary" id="nextBtn">Next puzzle →</button>
+      <button type="button" class="btn" id="revealMenuBtn">Puzzle menu</button>
+    </div>
+  </div>
+</div>
+
+<div class="menu hidden" id="menu" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+  <div class="menu-card">
+    <h2 id="menuTitle">Choose a puzzle</h2>
+    <p>Solved puzzles stay solved. If you leave a puzzle, its progress starts again when you come back.</p>
+    <h3 class="menu-sub">Edition</h3>
+    <ul class="menu-list" id="editionList"></ul>
+    <h3 class="menu-sub">Puzzles</h3>
+    <ul class="menu-list" id="menuList"></ul>
+    <button type="button" class="btn" id="menuClose">Close</button>
+  </div>
+</div>
+
+<div class="menu hidden" id="share" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div class="menu-card share-card">
+    <h2 id="shareTitle">Share this edition</h2>
+    <p id="shareHint"></p>
+    <div class="share-qr" id="shareQr"></div>
+    <div class="share-link">
+      <input type="text" id="shareUrl" readonly aria-label="Edition link">
+      <button type="button" class="btn primary" id="copyBtn">Copy link</button>
+    </div>
+    <p class="share-msg" id="shareMsg" role="status"></p>
+    <button type="button" class="btn" id="shareClose">Close</button>
+  </div>
+</div>
+
+<script src="qrcode.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  /* =========================================================
+     Snow
+     ========================================================= */
+  (function snow() {
+    const canvas = $('#snow');
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, flakes = [];
+
+    function make() {
+      const count = Math.round(Math.min(110, Math.max(45, innerWidth / 14)));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1 + Math.random() * 3.2,
+        s: 0.3 + Math.random() * 1.1,
+        d: (Math.random() - 0.5) * 0.5,
+        a: 0.35 + Math.random() * 0.55,
+        t: Math.random() * Math.PI * 2
+      }));
+    }
+    function resize() {
+      w = canvas.width = innerWidth;
+      h = canvas.height = innerHeight;
+    }
+    resize();
+    make();
+    addEventListener('resize', () => { resize(); make(); });
+
+    function tick(now) {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.y += f.s;
+        f.x += f.d + Math.sin(now / 1000 + f.t) * 0.3;
+        if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+        if (f.x < -5) f.x = w + 5;
+        if (f.x > w + 5) f.x = -5;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  /* =========================================================
+     Sound
+     ========================================================= */
+  let audioCtx = null;
+  function ac() {
+    if (!audioCtx) {
+      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+      catch (e) { audioCtx = null; }
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function tone(freq, dur, type, vol, delay) {
+    if (!state.sound) return;
+    const ctx = ac();
+    if (!ctx) return;
+    dur = dur || 0.25;
+    type = type || 'sine';
+    vol = vol === undefined ? 0.14 : vol;
+    delay = delay || 0;
+    const t0 = ctx.currentTime + delay;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = type;
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(ctx.destination);
+    o.start(t0);
+    o.stop(t0 + dur + 0.05);
+  }
+  const sfx = {
+    select() { tone(660, 0.09, 'triangle', 0.08); },
+    good() { [523.25, 659.25, 783.99].forEach((f, i) => tone(f, 0.28, 'triangle', 0.12, i * 0.08)); },
+    wrong() { tone(150, 0.26, 'sawtooth', 0.09); tone(110, 0.3, 'sawtooth', 0.08, 0.06); },
+    win() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.42, 'triangle', 0.13, i * 0.1)); }
+  };
+
+  /* =========================================================
+     Helpers
+     ========================================================= */
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+  function makeTimers() {
+    const ids = new Set();
+    return {
+      after(fn, ms) {
+        const id = setTimeout(() => { ids.delete(id); fn(); }, ms);
+        ids.add(id);
+        return id;
+      },
+      cancel(id) { if (ids.delete(id)) clearTimeout(id); },
+      clear() { ids.forEach(clearTimeout); ids.clear(); }
+    };
+  }
+
+  const messageEl = $('#message');
+  function setMsg(text, kind) {
+    messageEl.textContent = text || '';
+    messageEl.className = 'message' + (kind ? ' ' + kind : '');
+  }
+
+  /* =========================================================
+     Puzzle 1: Wire the Lights (drag to connect)
+     ========================================================= */
+  function buildWires(stage, onSolved) {
+    const timers = makeTimers();
+    const COLORS = [
+      { name: 'Red',    hex: '#ff4d5a' },
+      { name: 'Orange', hex: '#ff913d' },
+      { name: 'Gold',   hex: '#ffd23d' },
+      { name: 'Green',  hex: '#3ddc84' },
+      { name: 'Teal',   hex: '#2ec4b6' },
+      { name: 'Blue',   hex: '#4aa8ff' },
+      { name: 'Purple', hex: '#b07cff' },
+      { name: 'Pink',   hex: '#ff7ac8' }
+    ];
+    const hexOf = name => COLORS.find(c => c.name === name).hex;
+
+    // Shuffle sockets until the order is not the same as the plugs.
+    let sockets;
+    do { sockets = shuffle(COLORS.slice()); }
+    while (sockets.every((c, i) => c.name === COLORS[i].name));
+
+    const board = document.createElement('div');
+    board.className = 'wire-board';
+    board.innerHTML = '<svg class="wire-svg" aria-hidden="true"></svg>' +
+      '<div class="plug-col"></div><div class="socket-col"></div>';
+    const svg = board.querySelector('svg');
+    const plugCol = board.querySelector('.plug-col');
+    const socketCol = board.querySelector('.socket-col');
+
+    COLORS.forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'node plug';
+      b.style.setProperty('--c', c.hex);
+      b.dataset.color = c.name;
+      b.setAttribute('aria-label', c.name + ' wire. Drag it to a socket.');
+      b.innerHTML = '<span class="node-core"></span><span class="node-label">' + c.name + '</span>';
+      plugCol.appendChild(b);
+    });
+
+    sockets.forEach((c, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'node socket';
+      b.style.setProperty('--c', c.hex);
+      b.dataset.color = c.name;
+      b.setAttribute('aria-label', 'Hidden socket ' + (i + 1));
+      b.innerHTML = '<span class="node-core"><span class="socket-mark">?</span></span>' +
+        '<span class="node-label">&nbsp;</span>';
+      socketCol.appendChild(b);
+    });
+
+    stage.appendChild(board);
+
+    let drag = null; // { plug, path }
+    let overSocket = null;
+    let matched = 0;
+    const wires = []; // { path, plugEl, sockEl }
+
+    function coreCenter(el) {
+      const r = el.querySelector('.node-core').getBoundingClientRect();
+      const br = board.getBoundingClientRect();
+      return { x: r.left - br.left + r.width / 2, y: r.top - br.top + r.height / 2 };
+    }
+    function boardPoint(clientX, clientY) {
+      const br = board.getBoundingClientRect();
+      return { x: clientX - br.left, y: clientY - br.top };
+    }
+    function curveBetween(ax, ay, bx, by) {
+      const dx = Math.max(40, Math.abs(bx - ax) * 0.5);
+      return 'M ' + ax + ' ' + ay + ' C ' + (ax + dx) + ' ' + ay + ', ' +
+        (bx - dx) + ' ' + by + ', ' + bx + ' ' + by;
+    }
+    function curveD(plugEl, sockEl) {
+      const a = coreCenter(plugEl);
+      const b = coreCenter(sockEl);
+      return curveBetween(a.x, a.y, b.x, b.y);
+    }
+    function drawWire(plugEl, sockEl, hex, animate) {
+      const path = document.createElementNS(SVG_NS, 'path');
+      path.setAttribute('d', curveD(plugEl, sockEl));
+      path.setAttribute('stroke', hex);
+      path.setAttribute('class', 'wire-path');
+      svg.appendChild(path);
+      if (animate) {
+        const len = path.getTotalLength();
+        path.style.strokeDasharray = len;
+        path.style.strokeDashoffset = len;
+        path.getBoundingClientRect();
+        path.style.transition = 'stroke-dashoffset .5s ease';
+        path.style.strokeDashoffset = '0';
+      }
+      return path;
+    }
+
+    function socketAt(clientX, clientY) {
+      const el = document.elementFromPoint(clientX, clientY);
+      const s = el && el.closest ? el.closest('.socket') : null;
+      return s && !s.classList.contains('matched') ? s : null;
+    }
+    function setOver(sock) {
+      if (overSocket === sock) return;
+      if (overSocket) overSocket.classList.remove('over');
+      overSocket = sock;
+      if (sock) sock.classList.add('over');
+    }
+
+    function connect(plugEl, sockEl) {
+      const color = plugEl.dataset.color;
+      plugEl.classList.add('matched');
+      sockEl.classList.add('matched');
+      sockEl.querySelector('.node-label').textContent = '✓';
+      sockEl.querySelector('.socket-mark').textContent = '✓';
+      sockEl.setAttribute('aria-label', color + ' socket, connected');
+      matched++;
+      wires.push({ path: drawWire(plugEl, sockEl, hexOf(color), true), plugEl: plugEl, sockEl: sockEl });
+      sfx.good();
+      if (matched === COLORS.length) {
+        setMsg('All wired up! The lights are on.', 'good');
+        timers.after(() => onSolved(), 900);
+      }
+    }
+
+    // Wrong drop: flash the socket in its real color for a moment. No message stays.
+    function peek(sockEl) {
+      const color = sockEl.dataset.color;
+      const label = sockEl.querySelector('.node-label');
+      sfx.wrong();
+      sockEl.classList.remove('shake');
+      void sockEl.offsetWidth;
+      sockEl.classList.add('peek', 'shake');
+      label.textContent = color;
+      if (sockEl._peekId) timers.cancel(sockEl._peekId);
+      sockEl._peekId = timers.after(() => {
+        sockEl._peekId = 0;
+        sockEl.classList.remove('peek');
+        if (!sockEl.classList.contains('matched')) label.textContent = '\u00a0';
+      }, 700);
+    }
+
+    function endDrag() {
+      if (!drag) return;
+      drag.path.remove();
+      drag.plug.classList.remove('selected');
+      drag = null;
+      setOver(null);
+      removeEventListener('pointermove', onMove);
+      removeEventListener('pointerup', onUp);
+      removeEventListener('pointercancel', onCancel);
+    }
+
+    function startDrag(e, plugEl) {
+      if (plugEl.classList.contains('matched')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      if (drag) endDrag();
+      ac();
+      const a = coreCenter(plugEl);
+      const p = boardPoint(e.clientX, e.clientY);
+      const path = document.createElementNS(SVG_NS, 'path');
+      path.setAttribute('class', 'wire-path wire-drag');
+      path.setAttribute('stroke', hexOf(plugEl.dataset.color));
+      path.setAttribute('d', curveBetween(a.x, a.y, p.x, p.y));
+      svg.appendChild(path);
+      drag = { plug: plugEl, path: path, a: a };
+      plugEl.classList.add('selected');
+      setMsg('');
+      sfx.select();
+      addEventListener('pointermove', onMove);
+      addEventListener('pointerup', onUp);
+      addEventListener('pointercancel', onCancel);
+    }
+
+    function onMove(e) {
+      if (!drag) return;
+      const p = boardPoint(e.clientX, e.clientY);
+      drag.path.setAttribute('d', curveBetween(drag.a.x, drag.a.y, p.x, p.y));
+      setOver(socketAt(e.clientX, e.clientY));
+    }
+
+    function onUp(e) {
+      if (!drag) return;
+      const plugEl = drag.plug;
+      const sockEl = socketAt(e.clientX, e.clientY);
+      endDrag();
+      if (!sockEl) return;
+      if (sockEl.dataset.color === plugEl.dataset.color) {
+        connect(plugEl, sockEl);
+      } else {
+        peek(sockEl);
+      }
+    }
+
+    function onCancel() { endDrag(); }
+
+    plugCol.addEventListener('pointerdown', e => {
+      const btn = e.target.closest('.plug');
+      if (!btn) return;
+      startDrag(e, btn);
+    });
+
+    function onResize() {
+      wires.forEach(w => {
+        w.path.setAttribute('d', curveD(w.plugEl, w.sockEl));
+      });
+    }
+    addEventListener('resize', onResize);
+
+    return function cleanup() {
+      endDrag();
+      timers.clear();
+      removeEventListener('resize', onResize);
+    };
+  }
+
+  /* =========================================================
+     Puzzle 2: Christmas Pattern (random patterns, 4-6-8)
+     ========================================================= */
+  function buildSimon(stage, onSolved) {
+    const timers = makeTimers();
+    const PADS = [
+      { name: 'Bell', icon: '🔔', hex: '#ff4d5a', freq: 329.63 },
+      { name: 'Star', icon: '⭐', hex: '#ffc83d', freq: 392.00 },
+      { name: 'Tree', icon: '🎄', hex: '#3ddc84', freq: 440.00 },
+      { name: 'Snow', icon: '❄️', hex: '#4aa8ff', freq: 523.25 }
+    ];
+    const LENGTHS = [4, 6, 8];
+    const TOTAL = LENGTHS.length;
+
+    let round = 0;
+    let patterns = newPatterns();
+    let seq = patterns[0];
+
+    // Each pattern is fully random. A color can repeat, even side by side.
+    function newPatterns() {
+      return LENGTHS.map(len => Array.from({ length: len }, () => Math.floor(Math.random() * PADS.length)));
+    }
+
+    const wrap = document.createElement('div');
+    const roundEl = document.createElement('p');
+    roundEl.className = 'simon-round';
+    const board = document.createElement('div');
+    board.className = 'simon-board';
+    const padEls = PADS.map((p, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pad';
+      b.style.setProperty('--c', p.hex);
+      b.dataset.index = String(i);
+      b.setAttribute('aria-label', p.name + ' light');
+      b.innerHTML = '<span class="pad-icon" aria-hidden="true">' + p.icon + '</span>' +
+        '<span class="pad-name">' + p.name + '</span>';
+      board.appendChild(b);
+      return b;
+    });
+
+    const controls = document.createElement('div');
+    controls.className = 'simon-controls';
+    const playBtn = document.createElement('button');
+    playBtn.type = 'button';
+    playBtn.className = 'btn';
+    playBtn.textContent = '▶ Play pattern';
+    controls.appendChild(playBtn);
+    wrap.append(roundEl, board, controls);
+    stage.appendChild(wrap);
+
+    const STEP = 720;
+    const LIT = 430;
+    let phase = 'idle';
+    let inputIndex = 0;
+    let runId = 0;
+
+    function showRound() {
+      roundEl.textContent = 'Pattern ' + (round + 1) + ' of ' + TOTAL + ' · ' + LENGTHS[round] + ' lights';
+    }
+
+    function setPhase(p, text, kind) {
+      phase = p;
+      board.classList.toggle('locked', p !== 'input');
+      playBtn.disabled = (p === 'showing' || p === 'between' || p === 'paused' || p === 'done');
+      playBtn.textContent = p === 'input' ? '↻ Show pattern again' : '▶ Play pattern';
+      if (text !== undefined) setMsg(text, kind || '');
+    }
+
+    function flash(i, ms, vol) {
+      const el = padEls[i];
+      const p = PADS[i];
+      el.classList.add('lit');
+      tone(p.freq, Math.min(0.35, ms / 1000), 'triangle', vol === undefined ? 0.16 : vol);
+      timers.after(() => el.classList.remove('lit'), ms);
+    }
+
+    function playSequence() {
+      const my = ++runId;
+      seq = patterns[round];
+      inputIndex = 0;
+      showRound();
+      setPhase('showing', 'Pattern ' + (round + 1) + ' of ' + TOTAL + ' — watch the ' + seq.length + ' lights.');
+      seq.forEach((padIndex, i) => {
+        timers.after(() => {
+          if (my !== runId) return;
+          flash(padIndex, LIT);
+        }, 500 + i * STEP);
+      });
+      timers.after(() => {
+        if (my !== runId) return;
+        setPhase('input', 'Your turn — press the lights in the same order.');
+      }, 500 + seq.length * STEP);
+    }
+
+    function startOver() {
+      round = 0;
+      patterns = newPatterns();
+      playSequence();
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (phase !== 'input' && phase !== 'idle') return;
+      ac();
+      playSequence();
+    });
+
+    board.addEventListener('click', e => {
+      const pad = e.target.closest('.pad');
+      if (!pad) return;
+      const i = Number(pad.dataset.index);
+
+      if (phase !== 'input') {
+        if (phase === 'idle') setMsg('Press "Play pattern" first.', 'bad');
+        return;
+      }
+      ac();
+      flash(i, 240, 0.14);
+
+      if (seq[inputIndex] === i) {
+        inputIndex++;
+        if (inputIndex === seq.length) {
+          const my = ++runId;
+          sfx.good();
+          if (round === TOTAL - 1) {
+            setPhase('done', 'You matched all 3 patterns! Win!', 'good');
+            timers.after(() => onSolved(), 1000);
+          } else {
+            round++;
+            setPhase('between', 'Good! Pattern ' + (round + 1) + ' of ' + TOTAL + ' is next — ' + LENGTHS[round] + ' lights.', 'good');
+            timers.after(() => {
+              if (my !== runId) return;
+              playSequence();
+            }, 1200);
+          }
+        }
+      } else {
+        // Fail: throw away all patterns and start over with 3 new random ones.
+        const my = ++runId;
+        setPhase('paused', 'Not quite! Starting again with 3 new patterns.', 'bad');
+        sfx.wrong();
+        timers.after(() => {
+          if (my !== runId) return;
+          startOver();
+        }, 1500);
+      }
+    });
+
+    showRound();
+    setPhase('idle', 'Press "Play pattern" to start. Match 3 patterns in a row: 4 lights, then 6, then 8.');
+
+    return function cleanup() {
+      timers.clear();
+      runId++;
+      padEls.forEach(el => el.classList.remove('lit'));
+    };
+  }
+
+  /* =========================================================
+     Puzzle 3: Switch It On (random order, wrong resets)
+     ========================================================= */
+  function buildSwitches(stage, onSolved) {
+    const timers = makeTimers();
+    const COUNT = 10;
+    const order = shuffle(Array.from({ length: COUNT }, (_, i) => i));
+    let progress = 0;
+    let done = false;
+
+    const board = document.createElement('div');
+    board.className = 'switch-board';
+    const cols = [];
+    for (let i = 0; i < COUNT; i++) {
+      const col = document.createElement('div');
+      col.className = 'switch-col';
+      const bulb = document.createElement('span');
+      bulb.className = 'bulb';
+      bulb.setAttribute('aria-hidden', 'true');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'switch';
+      btn.setAttribute('role', 'switch');
+      btn.setAttribute('aria-checked', 'false');
+      btn.setAttribute('aria-label', 'Switch ' + (i + 1));
+      btn.innerHTML = '<span class="switch-lever"></span>';
+      col.append(bulb, btn);
+      board.appendChild(col);
+      cols.push({ bulb: bulb, btn: btn });
+    }
+    stage.appendChild(board);
+
+    function resetLights() {
+      cols.forEach(c => {
+        c.bulb.classList.remove('on');
+        c.btn.setAttribute('aria-checked', 'false');
+      });
+    }
+
+    board.addEventListener('click', e => {
+      const btn = e.target.closest('.switch');
+      if (!btn || done) return;
+      const i = cols.findIndex(c => c.btn === btn);
+      if (i < 0) return;
+      ac();
+      if (i === order[progress]) {
+        progress++;
+        cols[i].bulb.classList.add('on');
+        cols[i].btn.setAttribute('aria-checked', 'true');
+        sfx.good();
+        if (progress === COUNT) {
+          done = true;
+          setMsg('All the bulbs are lit!', 'good');
+          timers.after(() => onSolved(), 900);
+        } else {
+          setMsg('Light ' + progress + ' of ' + COUNT + '. Keep going.', 'good');
+        }
+      } else {
+        // Wrong switch: turn every light off, but keep the same order.
+        sfx.wrong();
+        progress = 0;
+        resetLights();
+        btn.classList.remove('wrong');
+        void btn.offsetWidth;
+        btn.classList.add('wrong');
+        timers.after(() => btn.classList.remove('wrong'), 450);
+        setMsg('Wrong switch! All lights are off. Start again from the first one.', 'bad');
+      }
+    });
+
+    return function cleanup() { timers.clear(); };
+  }
+
+  /* =========================================================
+     Puzzle 4: Middle Light Timing (bottom row to top row)
+     ========================================================= */
+  function buildTiming(stage, onSolved) {
+    const timers = makeTimers();
+    const ROWS = 9;
+    const COLS = 9;
+    const MID = 4;        // the single middle light of a 9-wide row
+    const SWEEP_MS = 165; // milliseconds per step
+    const GRACE_MS = 10;  // a click this close to the middle window still counts
+
+    const board = document.createElement('div');
+    board.className = 'timing-board';
+    const rows = [];
+    for (let r = 0; r < ROWS; r++) {
+      const el = document.createElement('div');
+      el.className = 't-row';
+      const lights = [];
+      for (let c = 0; c < COLS; c++) {
+        const l = document.createElement('span');
+        l.className = 't-light' + (c === MID ? ' mid' : '');
+        el.appendChild(l);
+        lights.push(l);
+      }
+      board.appendChild(el);
+      rows.push({ el: el, lights: lights });
+    }
+    stage.appendChild(board);
+
+    let activeRow = ROWS - 1;
+    let litPos = -1;
+    let dir = -1;
+    let stepStart = 0;
+    let midEnd = -1;
+    let sweepToken = 0;
+    let done = false;
+
+    function clearSweep() {
+      rows.forEach(r => r.lights.forEach(l => l.classList.remove('lit')));
+      litPos = -1;
+    }
+
+    function startSweep() {
+      sweepToken++;
+      const my = sweepToken;
+      clearSweep();
+      let pos = COLS - 1; // start on the right
+      dir = -1;           // go right to left, then back left to right
+      midEnd = -1;
+      function tick() {
+        if (my !== sweepToken || done) return;
+        clearSweep();
+        stepStart = performance.now();
+        rows[activeRow].lights[pos].classList.add('lit');
+        litPos = pos;
+        if (pos === MID) midEnd = stepStart + SWEEP_MS;
+        let next = pos + dir;
+        if (next < 0 || next >= COLS) { dir = -dir; next = pos + dir; }
+        pos = next;
+        timers.after(tick, SWEEP_MS);
+      }
+      tick();
+    }
+
+    function resetAll() {
+      rows.forEach(r => {
+        r.el.classList.remove('active', 'done');
+        r.lights.forEach(l => l.classList.remove('locked'));
+      });
+      activeRow = ROWS - 1;
+      rows[activeRow].el.classList.add('active');
+      startSweep();
+    }
+
+    // A click counts if it lands while the middle light is on, or within
+    // GRACE_MS before it starts / after it ends.
+    function middleHit() {
+      const now = performance.now();
+      if (litPos === MID) return now - stepStart <= SWEEP_MS + GRACE_MS;
+      if (litPos === MID - dir) return (stepStart + SWEEP_MS) - now <= GRACE_MS;
+      if (litPos === MID + dir) return midEnd >= 0 && now - midEnd <= GRACE_MS;
+      return false;
+    }
+
+    // A click anywhere on the board counts for the glowing row.
+    board.addEventListener('click', () => {
+      if (done) return;
+      const idx = activeRow;
+      ac();
+      if (middleHit()) {
+        sweepToken++;
+        clearSweep();
+        rows[idx].lights[MID].classList.add('locked');
+        rows[idx].el.classList.remove('active');
+        rows[idx].el.classList.add('done');
+        sfx.good();
+        if (idx === 0) {
+          done = true;
+          setMsg('All 9 rows are lit!', 'good');
+          timers.after(() => onSolved(), 900);
+        } else {
+          activeRow = idx - 1;
+          rows[activeRow].el.classList.add('active');
+          setMsg('Good! Now the row above.', 'good');
+          startSweep();
+        }
+      } else {
+        sfx.wrong();
+        setMsg('Missed the middle light! Starting again from the bottom row.', 'bad');
+        resetAll();
+      }
+    });
+
+    resetAll();
+    setMsg('Click anywhere when the middle light is on. Start at the bottom row and work up all 9 rows.');
+
+    return function cleanup() {
+      timers.clear();
+      sweepToken++;
+      done = true;
+    };
+  }
+
+  /* =========================================================
+     Puzzle 5: Steady Bars (click to raise, falls when idle)
+     Win when all three bars are in their zone at the same time.
+     ========================================================= */
+  function buildBars(stage, onSolved) {
+    const timers = makeTimers();
+    const ZONE_H = 20; // percent of the track; a little wider than before
+    // All three zones sit near the middle of the track, in random order.
+    const ZONES = shuffle([40, 50, 60]).map(c => ({ lo: c - ZONE_H / 2, hi: c + ZONE_H / 2 }));
+    const GRAVITY = 11; // percent per second (slow enough to jump between buttons)
+    const KICK = 10;    // percent per click
+
+    const board = document.createElement('div');
+    board.className = 'bars-board';
+    const bars = ZONES.map((z, i) => {
+      const col = document.createElement('div');
+      col.className = 'bar-col';
+      const track = document.createElement('div');
+      track.className = 'bar-track';
+      const zone = document.createElement('div');
+      zone.className = 'bar-zone';
+      zone.style.bottom = z.lo + '%';
+      zone.style.height = (z.hi - z.lo) + '%';
+      const fill = document.createElement('div');
+      fill.className = 'bar-fill';
+      fill.style.height = '0%';
+      track.append(zone, fill);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn bar-btn';
+      btn.textContent = 'Raise';
+      btn.setAttribute('aria-label', 'Raise bar ' + (i + 1));
+      col.append(track, btn);
+      board.appendChild(col);
+      return { col: col, fill: fill, btn: btn, lo: z.lo, hi: z.hi, pct: 0 };
+    });
+    stage.appendChild(board);
+
+    let running = true;
+    let lastT = performance.now();
+
+    function inZone(b) { return b.pct >= b.lo && b.pct <= b.hi; }
+
+    function draw(b) {
+      b.fill.style.height = b.pct + '%';
+      const hit = inZone(b);
+      b.col.classList.toggle('hit', hit);
+      b.fill.style.background = hit ? 'linear-gradient(180deg, #ffe08a, #e0a12e)' : '';
+    }
+
+    function win() {
+      running = false;
+      sfx.good();
+      setMsg('All three bars are in the green zone at the same time!', 'good');
+      timers.after(() => onSolved(), 900);
+    }
+
+    function frame() {
+      if (!running) return;
+      const now = performance.now();
+      const dt = Math.min(0.05, Math.max(0, (now - lastT) / 1000));
+      lastT = now;
+      bars.forEach(b => {
+        b.pct = Math.max(0, b.pct - GRAVITY * dt);
+        draw(b);
+      });
+      if (bars.every(inZone)) { win(); return; }
+      timers.after(frame, 16);
+    }
+
+    bars.forEach(b => {
+      b.btn.addEventListener('click', () => {
+        if (!running) return;
+        ac();
+        b.pct = Math.min(100, b.pct + KICK);
+        tone(500 + b.pct * 2, 0.06, 'triangle', 0.05);
+        draw(b);
+        if (bars.every(inZone)) win();
+      });
+    });
+
+    timers.after(frame, 16);
+    setMsg('Click Raise to push a bar up. Keep all three bars in the green zone at the same time to win.');
+
+    return function cleanup() {
+      running = false;
+      timers.clear();
+    };
+  }
+
+  /* =========================================================
+     Puzzles list
+     ========================================================= */
+  const PUZZLES = [
+    {
+      title: 'Twinkle Lights',
+      hint: 'Drag a colored wire from the left to a socket on the right. Correct wires lock in place. A wrong drop briefly flashes the color that the socket wants.',
+      file: 'game01.jpg',
+      build: buildWires
+    },
+    {
+      title: 'Christmas Echo',
+      hint: 'Match 3 random patterns in a row: 4 lights, then 6, then 8. Press "Play pattern" and watch. Then press the lights in the same order. A wrong press starts over with 3 new patterns.',
+      file: 'game02.jpg',
+      build: buildSimon
+    },
+    {
+      title: 'Elf Switchboard',
+      hint: 'Each switch lights the bulb above it. Flip the 10 switches in the right order. A wrong switch turns every light off and you start again. The order stays the same.',
+      file: 'game03.jpg',
+      build: buildSwitches
+    },
+    {
+      title: 'Countdown to Christmas',
+      hint: 'The lights in the glowing row flash right to left, then back. Click anywhere when the single middle light is on. Work up from the bottom row. A wrong click resets the lights.',
+      file: 'game04.jpg',
+      build: buildTiming
+    },
+    {
+      title: 'Sleigh Balance',
+      hint: 'Click the Raise buttons to push the bars up. The bars fall when you stop clicking. Jump between the three buttons to keep all three bars in the green zone at the same time. You win as soon as all three are in the zone together.',
+      file: 'game05.jpg',
+      build: buildBars
+    }
+  ];
+
+  const state = {
+    index: 0,
+    sound: true,
+    cleanup: null,
+    solved: new Set(),
+    editions: [],
+    edition: null,
+    games: []
+  };
+
+  /* =========================================================
+     Editions: images/<folder>/gameNN.jpg
+     ========================================================= */
+  function titleOf(name) {
+    return String(name).replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function imageUrl(edition, puzzle) {
+    return 'images/' + edition.folder + '/' + puzzle.file;
+  }
+  // Edition links use a hash, e.g. index.html#christmas. The ?edition= form also works.
+  function editionUrl(edition) {
+    const u = new URL(location.href);
+    u.search = '';
+    u.hash = encodeURIComponent(edition.id);
+    return u.toString();
+  }
+  // Ask the server if the picture exists, without using the browser cache.
+  async function probe(src) {
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      try {
+        const res = await fetch(src, { method: 'HEAD', cache: 'no-store' });
+        return res.ok;
+      } catch (e) {}
+    }
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = src + '?check=' + Date.now();
+    });
+  }
+
+  const DEFAULT_EDITION = 'christmas';
+
+  // The edition is a folder name: #winter or ?edition=winter. Default is christmas.
+  function readEditionName() {
+    const param = new URLSearchParams(location.search).get('edition') || '';
+    const hash = (location.hash || '').replace(/^#\/?/, '');
+    let name = param || hash || DEFAULT_EDITION;
+    try { name = decodeURIComponent(name); } catch (e) {}
+    name = String(name).trim().replace(/^\/+|\/+$/g, '');
+    return name || DEFAULT_EDITION;
+  }
+
+  // Look for images/<name>/. Keep only the games that have their picture there.
+  async function loadEdition(name) {
+    const edition = { id: name, name: titleOf(name), folder: name, games: [] };
+    const found = await Promise.all(PUZZLES.map(p => probe(imageUrl(edition, p))));
+    PUZZLES.forEach((p, i) => {
+      if (found[i]) edition.games.push(Object.assign({}, p, { image: imageUrl(edition, p) }));
+    });
+    return edition;
+  }
+
+  /* =========================================================
+     Game flow
+     ========================================================= */
+  const dotsEl = $('#dots');
+  const progressEl = $('#progress');
+  const brandEl = $('#brand');
+  const stage = $('#stage');
+  const reveal = $('#reveal');
+  const revealTitle = $('#revealTitle');
+  const revealImg = $('#revealImg');
+  const revealText = $('#revealText');
+  const imgMissing = $('#imgMissing');
+  const nextBtn = $('#nextBtn');
+  const revealMenuBtn = $('#revealMenuBtn');
+  const menu = $('#menu');
+  const menuList = $('#menuList');
+  const menuClose = $('#menuClose');
+  const editionList = $('#editionList');
+  const share = $('#share');
+  const shareTitle = $('#shareTitle');
+  const shareHint = $('#shareHint');
+  const shareQr = $('#shareQr');
+  const shareUrl = $('#shareUrl');
+  const copyBtn = $('#copyBtn');
+  const shareMsg = $('#shareMsg');
+  const shareClose = $('#shareClose');
+  const backBtn = $('#backBtn');
+  const skipBtn = $('#skipBtn');
+  const menuBtn = $('#menuBtn');
+  const shareBtn = $('#shareBtn');
+  const soundBtn = $('#soundBtn');
+
+  function updateHeader() {
+    const n = state.games.length;
+    progressEl.textContent = n ? ('Puzzle ' + (state.index + 1) + ' of ' + n) : 'No puzzles';
+    dotsEl.innerHTML = '';
+    state.games.forEach((_, i) => {
+      const d = document.createElement('span');
+      d.className = 'dot' + (state.solved.has(i) ? ' done' : (i === state.index ? ' active' : ''));
+      dotsEl.appendChild(d);
+    });
+    backBtn.disabled = !n;
+    skipBtn.disabled = !n;
+    menuBtn.disabled = !state.edition;
+    shareBtn.disabled = !state.edition;
+  }
+
+  function stopCurrent() {
+    if (state.cleanup) {
+      try { state.cleanup(); } catch (e) {}
+      state.cleanup = null;
+    }
+  }
+
+  function showMissing(name) {
+    stopCurrent();
+    state.edition = null;
+    state.editions = [];
+    state.games = [];
+    state.index = 0;
+    $('#gameTitle').textContent = 'Edition not found';
+    $('#gameHint').textContent = 'There is no pictures folder called images/' + name + '/. Add pictures named game01.jpg to game05.jpg to that folder, then open this link again.';
+    stage.innerHTML = '';
+    setMsg('');
+    updateHeader();
+  }
+
+  // Leaving a puzzle throws away its progress. The solved list is kept.
+  function startPuzzle(i) {
+    stopCurrent();
+    reveal.classList.add('hidden');
+    menu.classList.add('hidden');
+    share.classList.add('hidden');
+    if (!state.games.length) {
+      updateHeader();
+      return;
+    }
+    state.index = i;
+    const p = state.games[i];
+    $('#gameTitle').textContent = p.title;
+    $('#gameHint').textContent = p.hint;
+    stage.innerHTML = '';
+    setMsg('');
+    updateHeader();
+    state.cleanup = p.build(stage, () => puzzleSolved(i));
+  }
+
+  function puzzleSolved(i) {
+    state.solved.add(i);
+    updateHeader();
+    sfx.win();
+    showReveal(i);
+  }
+
+  function showReveal(i) {
+    const p = state.games[i];
+    const last = i === state.games.length - 1;
+    revealTitle.textContent = p.title + ' — solved!';
+    revealText.textContent = last
+      ? 'You solved every puzzle in the ' + state.edition.name + ' edition! 🎄'
+      : 'Nice work! Here is the picture you unlocked.';
+    nextBtn.textContent = last ? 'Open puzzle menu' : 'Next puzzle →';
+
+    imgMissing.hidden = true;
+    revealImg.hidden = false;
+    revealImg.onerror = function () {
+      revealImg.hidden = true;
+      imgMissing.hidden = false;
+      imgMissing.textContent = 'Could not load ' + p.image + '. Add your picture at that path.';
+    };
+    revealImg.src = p.image;
+    revealImg.alt = p.title + ' picture';
+
+    setMsg('');
+    reveal.classList.remove('hidden');
+    nextBtn.focus();
+  }
+
+  /* ---------- Edition loading ---------- */
+  async function openEdition(name, opts) {
+    opts = opts || {};
+    stopCurrent();
+    reveal.classList.add('hidden');
+    menu.classList.add('hidden');
+    share.classList.add('hidden');
+    const edition = await loadEdition(name);
+    if (!edition.games.length) {
+      brandEl.textContent = '🎄 Christmas Puzzles';
+      document.title = 'Edition not found';
+      showMissing(name);
+      return;
+    }
+    state.edition = edition;
+    state.editions = [edition];
+    state.solved = new Set();
+    state.games = edition.games;
+    state.index = 0;
+    brandEl.textContent = '🎄 ' + edition.name + ' Puzzles';
+    document.title = edition.name + ' Puzzles';
+    if (opts.updateUrl !== false) {
+      try { history.replaceState(null, '', editionUrl(edition)); } catch (e) {}
+    }
+    stage.innerHTML = '';
+    startPuzzle(0);
+  }
+
+  /* ---------- Menu ---------- */
+  function buildMenu() {
+    editionList.innerHTML = '';
+    state.editions.forEach(ed => {
+      const li = document.createElement('li');
+      li.className = 'edition-row';
+      const active = state.edition && ed.id === state.edition.id;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'menu-item' + (active ? ' current' : '');
+      b.innerHTML = '<span class="menu-name">' + escapeHtml(ed.name) + '</span>' +
+        '<span class="menu-tag' + (active ? ' solved' : '') + '">' +
+        (active ? 'Playing' : ed.games.length + (ed.games.length === 1 ? ' puzzle' : ' puzzles')) + '</span>';
+      b.addEventListener('click', () => {
+        sfx.select();
+        menu.classList.add('hidden');
+      });
+      const sh = document.createElement('button');
+      sh.type = 'button';
+      sh.className = 'share-mini';
+      sh.textContent = '🔗';
+      sh.title = 'Share ' + ed.name;
+      sh.setAttribute('aria-label', 'Share ' + ed.name + ' edition');
+      sh.addEventListener('click', () => { sfx.select(); openShare(ed); });
+      li.append(b, sh);
+      editionList.appendChild(li);
+    });
+
+    menuList.innerHTML = '';
+    state.games.forEach((p, i) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      const solved = state.solved.has(i);
+      b.className = 'menu-item' + (i === state.index ? ' current' : '');
+      b.innerHTML = '<span class="menu-num">' + (i + 1) + '</span>' +
+        '<span class="menu-name">' + escapeHtml(p.title) + '</span>' +
+        '<span class="menu-tag' + (solved ? ' solved' : '') + '">' +
+        (solved ? '✓ Solved' : (i === state.index ? 'Playing' : 'Not solved')) + '</span>';
+      b.addEventListener('click', () => { sfx.select(); startPuzzle(i); });
+      li.appendChild(b);
+      menuList.appendChild(li);
+    });
+  }
+
+  function openMenu() {
+    reveal.classList.add('hidden');
+    share.classList.add('hidden');
+    buildMenu();
+    menu.classList.remove('hidden');
+    menuClose.focus();
+  }
+
+  /* ---------- Share dialog (link + QR code) ---------- */
+  function makeQrSvg(text) {
+    if (typeof qrcode !== 'function') return '';
+    const qr = qrcode(0, 'M');
+    qr.addData(text);
+    qr.make();
+    const n = qr.getModuleCount();
+    const quiet = 4;
+    const size = n + quiet * 2;
+    let d = '';
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (qr.isDark(r, c)) d += 'M' + (c + quiet) + ' ' + (r + quiet) + 'h1v1h-1z';
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="QR code for the edition link" shape-rendering="crispEdges">' +
+      '<rect width="' + size + '" height="' + size + '" fill="#fff"/>' +
+      '<path d="' + d + '" fill="#111"/></svg>';
+  }
+
+  function openShare(edition) {
+    reveal.classList.add('hidden');
+    menu.classList.add('hidden');
+    shareTitle.textContent = 'Share ' + edition.name + ' edition';
+    shareHint.textContent = 'Send this link or show this QR code. It opens the game with the ' + edition.name + ' puzzles.';
+    const url = editionUrl(edition);
+    shareUrl.value = url;
+    shareMsg.textContent = '';
+    copyBtn.textContent = 'Copy link';
+    let svg = '';
+    try { svg = makeQrSvg(url); } catch (e) { svg = ''; }
+    shareQr.innerHTML = svg;
+    shareQr.hidden = !svg;
+    share.classList.remove('hidden');
+    copyBtn.focus();
+  }
+
+  copyBtn.addEventListener('click', async () => {
+    const text = shareUrl.value;
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (e) {}
+    if (!ok) {
+      try {
+        shareUrl.focus();
+        shareUrl.select();
+        shareUrl.setSelectionRange(0, text.length);
+        ok = document.execCommand('copy');
+      } catch (e) {}
+    }
+    copyBtn.textContent = ok ? 'Copied!' : 'Select and copy';
+    shareMsg.textContent = ok ? 'Link copied. Paste it to share.' : 'Could not copy. Select the link and copy it.';
+    if (ok) sfx.good();
+  });
+
+  /* ---------- Buttons ---------- */
+  menuClose.addEventListener('click', () => { menu.classList.add('hidden'); sfx.select(); });
+  menu.addEventListener('click', e => { if (e.target === menu) menu.classList.add('hidden'); });
+  shareClose.addEventListener('click', () => { share.classList.add('hidden'); sfx.select(); });
+  share.addEventListener('click', e => { if (e.target === share) share.classList.add('hidden'); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!share.classList.contains('hidden')) share.classList.add('hidden');
+    else if (!menu.classList.contains('hidden')) menu.classList.add('hidden');
+  });
+
+  function goRelative(delta) {
+    if (!state.games.length) return;
+    startPuzzle((state.index + delta + state.games.length) % state.games.length);
+  }
+  backBtn.addEventListener('click', () => { ac(); sfx.select(); goRelative(-1); });
+  skipBtn.addEventListener('click', () => { ac(); sfx.select(); goRelative(1); });
+  menuBtn.addEventListener('click', () => { ac(); sfx.select(); openMenu(); });
+  revealMenuBtn.addEventListener('click', () => { sfx.select(); openMenu(); });
+  shareBtn.addEventListener('click', () => { ac(); sfx.select(); if (state.edition) openShare(state.edition); });
+
+  nextBtn.addEventListener('click', () => {
+    sfx.select();
+    const last = state.index === state.games.length - 1;
+    if (last) {
+      reveal.classList.add('hidden');
+      openMenu();
+    } else {
+      startPuzzle(state.index + 1);
+    }
+  });
+
+  soundBtn.addEventListener('click', () => {
+    state.sound = !state.sound;
+    soundBtn.textContent = state.sound ? '🔊' : '🔇';
+    soundBtn.setAttribute('aria-label', state.sound ? 'Turn sound off' : 'Turn sound on');
+    soundBtn.setAttribute('aria-pressed', String(state.sound));
+    if (state.sound) { ac(); sfx.select(); }
+  });
+
+  /* ---------- Start ---------- */
+  window.addEventListener('hashchange', () => { openEdition(readEditionName()); });
+  openEdition(readEditionName());
+})();
+</script>
+</body>
+</html>
